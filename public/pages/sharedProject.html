@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Project - CollabSphere</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/projects.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <a href="/" class="brand-link">
+          <h1>CollabSphere</h1>
+        </a>
+      </div>
+      <div class="nav-user">
+        <span class="badge-muted">Read-Only View</span>
+        <a href="/pages/login.html" class="btn-primary" data-nav-group="login">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="dashboard">
+      <div class="container">
+        <div id="alertMessage"></div>
+        <div id="loadingContainer" class="center-loader" style="padding: 4rem;">
+          <div class="loading"></div>
+          <p>Loading shared project...</p>
+        </div>
+
+        <!-- Project Content (Hidden until loaded) -->
+        <div id="projectContent" style="display: none;">
+          <!-- Project Header -->
+          <div id="projectHeader"></div>
+
+          <div class="project-nav-tabs" id="sharedProjectNavTabs">
+            <button type="button" class="project-nav-tab is-active" data-project-tab="code">Code</button>
+            <button type="button" class="project-nav-tab" data-project-tab="documentation">Documentation</button>
+            <button type="button" class="project-nav-tab" data-project-tab="analysis">Analysis</button>
+            <button type="button" class="project-nav-tab" data-project-tab="members">Add Members</button>
+            <button type="button" class="project-nav-tab" data-project-tab="settings">Settings</button>
+          </div>
+
+          <!-- Project Grid -->
+          <div class="dashboard-grid" id="sharedProjectContentGrid">
+            <!-- Project Details Card -->
+            <div class="dashboard-card" id="overviewCard" style="display: none;" data-project-section="details">
+              <div class="card-header">
+                <h3>Project Overview</h3>
+              </div>
+              <div class="card-body" id="projectOverview"></div>
+            </div>
+
+            <!-- Team Members Card -->
+            <div class="dashboard-card" id="membersCard" style="display: none;" data-project-section="members">
+              <div class="card-header">
+                <h3>Team Members</h3>
+              </div>
+              <div class="card-body" id="teamMembers"></div>
+            </div>
+
+            <!-- Project Stats -->
+            <div class="dashboard-card" style="grid-column: 1 / -1;" id="sharedStatsCard" data-project-section="analytics">
+              <div class="card-header">
+                <h3>Quick Statistics</h3>
+              </div>
+              <div class="card-body">
+                <div class="stats-grid">
+                  <div class="stat-item">
+                    <div class="stat-value" id="memberCount">0</div>
+                    <div class="stat-label">Members</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value" id="noteCount">0</div>
+                    <div class="stat-label">Notes</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value" id="fileCount">0</div>
+                    <div class="stat-label">Files</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value" id="daysActive">0</div>
+                    <div class="stat-label">Days Active</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes Card -->
+            <div class="dashboard-card" id="notesCard" style="grid-column: 1 / -1; display: none;" data-project-section="notes">
+              <div class="card-header">
+                <h3>Notes</h3>
+              </div>
+              <div class="card-body" id="notesContainer"></div>
+            </div>
+
+            <!-- Files Card -->
+            <div class="dashboard-card" id="filesCard" style="grid-column: 1 / -1; display: none;" data-project-section="files">
+              <div class="card-header">
+                <h3>Files</h3>
+              </div>
+              <div class="card-body" id="filesContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CollabSphere. All rights reserved.</p>
+      <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+        <a href="/pages/register.html" style="color: var(--primary-color); text-decoration: none;">Create an account</a> to start your own projects
+      </p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/sharedProject.js"></script>
+</body>
+</html>

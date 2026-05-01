@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details - CollabSphere</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/projects.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <a href="/" class="brand-link">
+          <h1>CollabSphere</h1>
+        </a>
+      </div>
+      <div class="nav-user" id="navUser">
+        <span id="userGreeting"></span>
+        <button onclick="logout()" class="btn-secondary">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-tabs">
+    <div class="container">
+      <a href="/pages/dashboard.html" class="page-tab" data-nav-group="dashboard">Overview</a>
+      <a href="/pages/projects.html" class="page-tab" data-nav-group="projects">Projects</a>
+      <a href="/pages/browseProjects.html" class="page-tab" data-nav-group="browse">Explore</a>
+      <a href="/pages/createProject.html" class="page-tab" data-nav-group="projects">New Project</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="dashboard">
+      <div class="container">
+        <div id="alertMessage"></div>
+
+        <!-- Project Header -->
+        <div id="projectHeader"></div>
+
+        <div class="project-nav-tabs" id="projectNavTabs">
+          <button type="button" class="project-nav-tab is-active" data-project-tab="code">Code</button>
+          <button type="button" class="project-nav-tab" data-project-tab="documentation">Documentation</button>
+          <button type="button" class="project-nav-tab" data-project-tab="analysis">Analysis</button>
+          <button type="button" class="project-nav-tab" data-project-tab="members">Members</button>
+          <button type="button" class="project-nav-tab" data-project-tab="settings">Settings</button>
+        </div>
+
+        <!-- Project Content -->
+        <div class="dashboard-grid" id="projectContentGrid">
+          <!-- Contribution Analytics Card -->
+          <div class="dashboard-card" style="grid-column: 1 / -1;" id="analyticsCard" data-project-section="analytics">
+            <div class="card-header">
+              <h3>Contribution Analytics</h3>
+            </div>
+            <div class="card-body" id="analyticsContainer">
+              <div style="text-align: center; padding: 2rem;">
+                <div class="loading"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Details Card -->
+          <div class="dashboard-card" id="detailsCard" data-project-section="details">
+            <div class="card-header">
+              <h3>Project Details</h3>
+            </div>
+            <div class="card-body" id="projectDetails">
+              <div style="text-align: center; padding: 2rem;">
+                <div class="loading"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Members Card -->
+          <div class="dashboard-card" id="membersCard" data-project-section="members">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <h3>Team Members</h3>
+              <button id="addMemberBtn" class="btn-small" style="display: none;">+ Add Member</button>
+            </div>
+            <div class="card-body" id="teamMembers">
+              <div style="text-align: center; padding: 2rem;">
+                <div class="loading"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Stats Card -->
+          <div class="dashboard-card" id="statsCard" data-project-section="stats">
+            <div class="card-header">
+              <h3>Statistics</h3>
+            </div>
+            <div class="card-body">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-value" id="memberCount">0</div>
+                  <div class="stat-label">Members</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="noteCount">0</div>
+                  <div class="stat-label">Notes</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="fileCount">0</div>
+                  <div class="stat-label">Files</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="daysActive">0</div>
+                  <div class="stat-label">Days Active</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Card -->
+          <div class="dashboard-card" id="actionsCard" data-project-section="actions">
+            <div class="card-header">
+              <h3>Project Settings</h3>
+            </div>
+            <div class="card-body">
+              <p style="margin: 0 0 1rem 0; color: var(--text-secondary);">Manage core project configuration and access from here.</p>
+              <div class="action-buttons" style="grid-template-columns: 1fr;">
+                <button class="action-btn" id="editProjectBtn" style="display: none;">
+                  <span class="action-icon">✏️</span>
+                  <span>Edit Project</span>
+                </button>
+                <button class="action-btn" id="shareProjectBtn" style="display: none; background: var(--accent); color: #fff; border: 1px solid var(--accent-hover);">
+                  <span class="action-icon">🔗</span>
+                  <span>Manage Share Settings</span>
+                </button>
+                <button class="action-btn" id="deleteProjectBtn" style="display: none; background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-text);">
+                  <span class="action-icon">🗑️</span>
+                  <span>Delete Project</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes Card -->
+          <div class="dashboard-card" style="grid-column: 1 / -1;" id="notesCard" data-project-section="notes">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <h3>Notes</h3>
+              <button id="addNoteBtn2" class="btn-small" style="display: none;">+ Add README</button>
+            </div>
+            <div class="card-body" id="notesContainer">
+              <div style="text-align: center; padding: 2rem;">
+                <div class="loading"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Files Card -->
+          <div class="dashboard-card" style="grid-column: 1 / -1;" id="filesCard" data-project-section="files">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <h3>Files</h3>
+              <button id="uploadFileBtn2" class="btn-small" style="display: none;">+ Upload File</button>
+            </div>
+            <div class="card-body" id="filesContainer">
+              <div style="text-align: center; padding: 2rem;">
+                <div class="loading"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Member Modal -->
+  <div id="addMemberModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Team Member</h3>
+        <button class="modal-close" onclick="closeAddMemberModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="userSearch">Search for users</label>
+          <input 
+            type="text" 
+            id="userSearch" 
+            placeholder="Type username or email..."
+            style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 0.5rem;"
+          >
+        </div>
+        <div id="searchResults" style="margin-top: 1rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Project Modal -->
+  <div id="editProjectModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>Edit Project</h3>
+        <button class="modal-close" onclick="closeEditProjectModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editProjectForm">
+          <div class="form-group">
+            <label for="editName">Project Name *</label>
+            <input type="text" id="editName" required minlength="3" maxlength="100">
+          </div>
+
+          <div class="form-group">
+            <label for="editDescription">Description *</label>
+            <textarea id="editDescription" rows="4" required maxlength="1000"></textarea>
+            <small><span id="editCharCount">0</span>/1000</small>
+          </div>
+
+          <div class="form-group">
+            <label for="editStatus">Project Status</label>
+            <select id="editStatus" required>
+              <option value="planning">Planning</option>
+              <option value="in-progress">In Progress</option>
+              <option value="on-hold">On Hold</option>
+              <option value="completed">Completed</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editVisibility">Visibility</label>
+            <select id="editVisibility" required>
+              <option value="private">Private - Only members can see</option>
+              <option value="team">Team - All team members can see</option>
+              <option value="public">Public - Everyone can see</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editTags">Tags (Optional)</label>
+            <input 
+              type="text" 
+              id="editTags" 
+              placeholder="e.g., javascript, react, backend (comma-separated)"
+            >
+            <small>Separate multiple tags with commas</small>
+          </div>
+
+          <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+            <button type="button" class="btn-secondary" onclick="closeEditProjectModal()">Cancel</button>
+            <button type="submit" class="btn-primary" id="updateProjectBtn">Update Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Note Modal -->
+  <div id="noteModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 800px;">
+      <div class="modal-header">
+        <h3 id="noteModalTitle">Create Note</h3>
+        <button class="modal-close" onclick="closeNoteModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="noteForm">
+          <div class="form-group">
+            <label for="noteTitle">File Name *</label>
+            <input type="text" id="noteTitle" required maxlength="200" placeholder="README.md">
+          </div>
+
+          <div class="form-group">
+            <label for="noteContent">Content * (Markdown Supported)</label>
+            <textarea id="noteContent"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="noteTags">Tags (Optional)</label>
+            <input 
+              type="text" 
+              id="noteTags" 
+              placeholder="e.g., important, todo, bug (comma-separated)"
+            >
+            <small>Separate multiple tags with commas</small>
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+              <input type="checkbox" id="notePinned">
+              <span>Pin this note</span>
+            </label>
+          </div>
+
+          <div style="display: flex; gap: 1rem; justify-content: space-between; margin-top: 1.5rem; flex-wrap: wrap;">
+            <div style="display: flex; gap: 0.5rem;">
+              <button type="button" id="explainContentBtn" class="btn-secondary" onclick="explainNoteContent()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                🤖 Explain Content
+              </button>
+              <button type="button" id="improveContentBtn" class="btn-secondary" onclick="improveNoteContent()" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                ✨ Suggest Improvements
+              </button>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+              <button type="button" class="btn-secondary" onclick="closeNoteModal()">Cancel</button>
+              <button type="submit" class="btn-primary" id="saveNoteBtn">Save Note</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Response Modal -->
+  <div id="aiModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h3 id="aiModalTitle">AI Response</h3>
+        <button class="modal-close" onclick="closeAIModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="aiResponse" class="ai-response-content"></div>
+        <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+          <button class="btn-primary" onclick="closeAIModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload File Modal -->
+  <div id="uploadFileModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>Upload File</h3>
+        <button class="modal-close" onclick="closeUploadFileModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadFileForm">
+          <div class="form-group">
+            <label for="fileInput">Choose File *</label>
+            <input type="file" id="fileInput" required accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.txt,.js,.py,.java,.cpp,.c,.cs,.rb,.php,.swift,.go,.rs,.ts,.jsx,.tsx,.vue,.html,.css,.json,.xml,.md,.zip,.rar">
+            <small>Max file size: 10MB. Supported: images, PDFs, documents, code files, archives.</small>
+          </div>
+          <div id="filePreviewContainer" style="margin-top: 1rem; display: none;">
+            <label>Preview:</label>
+            <div id="filePreview" style="padding: 1rem; background: #f3f4f6; border-radius: 0.5rem; margin-top: 0.5rem;"></div>
+          </div>
+          <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+            <button type="button" class="btn-secondary" onclick="closeUploadFileModal()">Cancel</button>
+            <button type="submit" class="btn-primary" id="uploadFileSubmitBtn">Upload File</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- File Preview Modal -->
+  <div id="filePreviewModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 id="filePreviewTitle">File Preview</h3>
+        <button class="modal-close" onclick="closeFilePreviewModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="filePreviewContent" style="min-height: 200px;"></div>
+        <div style="display: flex; gap: 1rem; justify-content: space-between; margin-top: 1.5rem; flex-wrap: wrap;">
+          <button type="button" id="explainCodeBtn" class="btn-secondary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; display: none;">
+            🤖 Explain This Code
+          </button>
+          <div style="display: flex; gap: 1rem;">
+            <button type="button" class="btn-secondary" onclick="downloadFile()">Download</button>
+            <button type="button" class="btn-primary" onclick="closeFilePreviewModal()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Project Modal -->
+  <div id="shareProjectModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>🔗 Share Project</h3>
+        <button class="modal-close" onclick="closeShareModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="shareStatusInfo" style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-elevated); border: 1px solid var(--border-muted); border-radius: 0.75rem; display: none; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+            <div>
+              <p style="margin: 0 0 0.5rem 0; font-weight: 600; color: var(--text-primary);">✅ Project is publicly shared</p>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);" id="shareCreatedDate"></p>
+            </div>
+            <button type="button" class="btn-secondary" onclick="disableProjectSharing()" style="background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-text);">Disable Sharing</button>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="text" id="shareLink" readonly style="flex: 1; padding: 0.75rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: var(--bg-inset); color: var(--text-primary); font-size: 0.9rem;">
+            <button type="button" class="btn-primary" onclick="copyShareLink()">📋 Copy</button>
+          </div>
+        </div>
+
+        <form id="shareSettingsForm">
+          <div class="form-group">
+            <label>Sections to Share</label>
+            <div class="share-section-list">
+              <label class="share-section-card" for="shareOverview">
+                <input type="checkbox" id="shareOverview" class="share-section-checkbox" checked>
+                <span class="share-section-copy">
+                  <span class="share-section-title">📋 Overview</span>
+                  <span class="share-section-subtitle">Description, Status, Tags</span>
+                </span>
+              </label>
+              <label class="share-section-card" for="shareMembers">
+                <input type="checkbox" id="shareMembers" class="share-section-checkbox" checked>
+                <span class="share-section-copy">
+                  <span class="share-section-title">👥 Team Members</span>
+                </span>
+              </label>
+              <label class="share-section-card" for="shareNotes">
+                <input type="checkbox" id="shareNotes" class="share-section-checkbox" checked>
+                <span class="share-section-copy">
+                  <span class="share-section-title">📝 Notes</span>
+                </span>
+              </label>
+              <label class="share-section-card" for="shareFiles">
+                <input type="checkbox" id="shareFiles" class="share-section-checkbox" checked>
+                <span class="share-section-copy">
+                  <span class="share-section-title">📁 Files</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="shareExpiry">Link Expiration (Optional)</label>
+            <input type="datetime-local" id="shareExpiry" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: var(--bg-inset); color: var(--text-primary);">
+            <small>Leave empty for link to never expire</small>
+          </div>
+
+          <div style="padding: 1rem; background: var(--warning-bg); border: 1px solid var(--warning-text); border-radius: 0.5rem; margin-bottom: 1rem;">
+            <p style="margin: 0; color: var(--warning-text); font-size: 0.85rem;">
+              ⚠️ <strong>Read-Only Access:</strong> Shared link provides view-only access. Visitors cannot edit or modify the project.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <button type="button" class="btn-secondary" onclick="closeShareModal()">Cancel</button>
+            <button type="submit" class="btn-primary" id="enableShareBtn">Enable Sharing</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CollabSphere. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/projects.js"></script>
+  <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
+  <script src="/js/notes.js"></script>
+  <script src="/js/projectDetails.js"></script>
+</body>
+</html>

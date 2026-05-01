@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CollabSphere - Developer Collaboration Platform</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <h1>CollabSphere</h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="/" class="nav-link" data-nav-group="home">Home</a>
+        <a href="/pages/login.html" class="nav-link" data-nav-group="login">Login</a>
+        <a href="/pages/register.html" class="nav-link btn-primary" data-nav-group="register">Sign Up</a>
+      </div>
+      <div class="nav-user" id="navUser" style="display: none;">
+        <a href="/pages/dashboard.html" class="nav-link" data-nav-group="dashboard">Dashboard</a>
+        <span id="userGreeting"></span>
+        <button onclick="logout()" class="btn-secondary">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Collaborate. Create. Innovate.</h1>
+          <p class="hero-subtitle">
+            A dynamic platform for developers to collaborate on projects, 
+            share code, and leverage AI-powered documentation.
+          </p>
+          <div class="hero-buttons" id="heroButtons">
+            <a href="/pages/register.html" class="btn-large btn-primary">Get Started</a>
+            <a href="#features" class="btn-large btn-outline">Learn More</a>
+          </div>
+          <div class="hero-buttons" id="heroButtonsLoggedIn" style="display: none;">
+            <a href="/pages/dashboard.html" class="btn-large btn-primary">Go to Dashboard</a>
+            <a href="/pages/projects.html" class="btn-large btn-outline">View Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <h2 class="section-title">Platform Features</h2>
+        <div class="features-grid">
+          <a href="/pages/projects.html" class="feature-card feature-card-link" onclick="return handleFeatureClick(event, '/pages/projects.html')">
+            <div class="feature-icon">📁</div>
+            <h3>Project Management</h3>
+            <p>Create and manage projects with ease. Define scope, track progress, and organize your work efficiently.</p>
+            <span class="feature-badge">Available Now</span>
+          </a>
+          <a href="/pages/projects.html" class="feature-card feature-card-link" onclick="return handleFeatureClick(event, '/pages/projects.html')">
+            <div class="feature-icon">👥</div>
+            <h3>Team Collaboration</h3>
+            <p>Invite team members, assign roles, and collaborate in real-time on your projects.</p>
+            <span class="feature-badge">Available Now</span>
+          </a>
+          <a href="/pages/browseProjects.html" class="feature-card feature-card-link" onclick="return handleFeatureClick(event, '/pages/browseProjects.html')">
+            <div class="feature-icon">🌍</div>
+            <h3>Public Projects</h3>
+            <p>Share your projects with the community and discover public projects from other developers.</p>
+            <span class="feature-badge">Available Now</span>
+          </a>
+          <a href="/pages/projects.html" class="feature-card feature-card-link" onclick="return handleFeatureClick(event, '/pages/projects.html')">
+            <div class="feature-icon">📝</div>
+            <h3>Markdown Notes</h3>
+            <p>Rich markdown support with SimpleMDE editor for documentation, brainstorming, and task management.</p>
+            <span class="feature-badge">Available Now</span>
+          </a>
+          <div class="feature-card feature-card-disabled">
+            <div class="feature-icon">💻</div>
+            <h3>Code Sharing</h3>
+            <p>Upload and share code snippets or entire project files with your team for review.</p>
+            <span class="feature-badge coming-soon">Coming Soon</span>
+          </div>
+          <a href="/pages/projects.html" class="feature-card feature-card-link" onclick="return handleFeatureClick(event, '/pages/projects.html')">
+            <div class="feature-icon">🤖</div>
+            <h3>AI-Powered</h3>
+            <p>Leverage Google Gemini AI to explain note content and suggest improvements.</p>
+            <span class="feature-badge">Available Now</span>
+          </a>
+          <a href="/pages/dashboard.html" class="feature-card feature-card-link" onclick="return handleFeatureClick(event, '/pages/dashboard.html')">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Authentication</h3>
+            <p>Industry-standard JWT authentication with bcrypt password hashing for maximum security.</p>
+            <span class="feature-badge">Available Now</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to Transform Your Development Workflow?</h2>
+        <p>Join CollabSphere today and experience seamless collaboration.</p>
+        <a href="/pages/register.html" class="btn-large btn-primary">Create Your Account</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CollabSphere. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

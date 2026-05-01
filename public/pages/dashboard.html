@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CollabSphere</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <h1>CollabSphere</h1>
+      </div>
+      <div class="nav-user" id="navUser">
+        <span id="userGreeting"></span>
+        <button onclick="logout()" class="btn-secondary">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-tabs">
+    <div class="container">
+      <a href="/pages/dashboard.html" class="page-tab" data-nav-group="dashboard">Overview</a>
+      <a href="/pages/projects.html" class="page-tab" data-nav-group="projects">Projects</a>
+      <a href="/pages/browseProjects.html" class="page-tab" data-nav-group="browse">Explore</a>
+      <a href="/pages/createProject.html" class="page-tab" data-nav-group="projects">New Project</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="dashboard">
+      <div class="container">
+        <div id="alertMessage"></div>
+        <div class="dashboard-header">
+          <h1>Welcome to Your Dashboard</h1>
+          <p id="welcomeMessage"></p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- User Profile Card -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3>Your Profile</h3>
+            </div>
+            <div class="card-body">
+              <div class="profile-info">
+                <div class="profile-item">
+                  <strong>Username:</strong>
+                  <span id="profileUsername">-</span>
+                </div>
+                <div class="profile-item">
+                  <strong>Email:</strong>
+                  <span id="profileEmail">-</span>
+                </div>
+                <div class="profile-item">
+                  <strong>Full Name:</strong>
+                  <span id="profileFullName">-</span>
+                </div>
+                <div class="profile-item">
+                  <strong>Bio:</strong>
+                  <span id="profileBio">Not set</span>
+                </div>
+                <div class="profile-item">
+                  <strong>Member Since:</strong>
+                  <span id="profileCreatedAt">-</span>
+                </div>
+              </div>
+              <button id="editProfileBtn" class="btn-primary" style="margin-top: 1rem; width: 100%;">
+                Edit Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Projects Card -->
+          <div class="dashboard-card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <h3>Your Projects</h3>
+              <a href="/pages/projects.html" class="btn-small">View All</a>
+            </div>
+            <div class="card-body" id="projectsList">
+              <div style="text-align: center; padding: 1rem;">
+                <div class="loading"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Card -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3>Statistics</h3>
+            </div>
+            <div class="card-body">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-value" id="projectCount">0</div>
+                  <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="notesCount">0</div>
+                  <div class="stat-label">Notes</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="codeSnippetsCount">0</div>
+                  <div class="stat-label">Code Snippets</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="totalMembers">0</div>
+                  <div class="stat-label">Team Members</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CollabSphere. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="editProfileModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" onclick="closeEditProfileModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label for="editProfileUsername">Username</label>
+            <input type="text" id="editProfileUsername" minlength="3" maxlength="30" required>
+          </div>
+          <div class="form-group">
+            <label for="editProfileFullName">Full Name</label>
+            <input type="text" id="editProfileFullName" maxlength="100">
+          </div>
+          <div class="form-group">
+            <label for="editProfileBio">Bio</label>
+            <textarea id="editProfileBio" rows="4" maxlength="500" placeholder="Tell people a little about yourself..."></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="button" class="btn-secondary" onclick="closeEditProfileModal()">Cancel</button>
+            <button type="submit" id="saveProfileBtn" class="btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

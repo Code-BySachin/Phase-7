@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Projects - CollabSphere</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/projects.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <a href="/" class="brand-link">
+          <h1>CollabSphere</h1>
+        </a>
+      </div>
+      <div class="nav-user" id="navUser">
+        <span id="userGreeting"></span>
+        <button onclick="logout()" class="btn-secondary">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-tabs">
+    <div class="container">
+      <a href="/pages/dashboard.html" class="page-tab" data-nav-group="dashboard">Overview</a>
+      <a href="/pages/projects.html" class="page-tab" data-nav-group="projects">Projects</a>
+      <a href="/pages/browseProjects.html" class="page-tab" data-nav-group="browse">Explore</a>
+      <a href="/pages/createProject.html" class="page-tab" data-nav-group="projects">New Project</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="dashboard">
+      <div class="container">
+        <div class="dashboard-header">
+          <h1>My Projects</h1>
+          <p>View and manage all your projects</p>
+        </div>
+
+        <div class="page-toolbar">
+          <div class="toolbar-controls">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search projects..." 
+              class="page-input"
+            >
+            <select 
+              id="filterStatus" 
+              class="page-select"
+            >
+              <option value="">All Status</option>
+              <option value="planning">Planning</option>
+              <option value="in-progress">In Progress</option>
+              <option value="on-hold">On Hold</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <a href="/pages/createProject.html" class="btn-primary">
+            Create New Project
+          </a>
+        </div>
+
+        <div id="projectsContainer">
+          <div class="center-loader">
+            <div class="loading"></div>
+            <p>Loading projects...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CollabSphere. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/projects.js"></script>
+  <script src="/js/projectsList.js"></script>
+</body>
+</html>

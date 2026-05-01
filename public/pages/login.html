@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CollabSphere</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2>Welcome Back!</h2>
+      
+      <div id="alertMessage"></div>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="Enter your email"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Enter your password"
+            required
+            minlength="6"
+          >
+        </div>
+        
+        <button type="submit" class="form-submit" id="submitBtn">
+          Login
+        </button>
+      </form>
+      
+      <div class="auth-footer">
+        Don't have an account? 
+        <a href="/pages/register.html">Sign up here</a>
+      </div>
+      
+      <div class="auth-footer" style="margin-top: 1rem;">
+        <a href="/">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/js/auth.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
